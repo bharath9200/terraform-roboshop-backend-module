@@ -23,7 +23,7 @@ resource "terraform_data" "main" {
         destination = "/tmp/bootstrap.sh"
     }
     provisioner "remote-exec" {
-        inline = [ "chmod +x /tmp/bootstrap.sh" , "sudo sh /tmp/bootstrap.sh catalogue ${var.env}" ]       
+        inline = [ "chmod +x /tmp/bootstrap.sh" , "sudo sh /tmp/bootstrap.sh ${var.products} ${var.env}" ]       
     }
 }
 
