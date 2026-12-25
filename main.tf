@@ -19,7 +19,7 @@ resource "terraform_data" "main" {
           host = aws_instance.main.private_ip
       }
     provisioner "file" {
-        source = "${root.module}/bootstrap.sh"
+        source = "${path.root}/bootstrap.sh"
         destination = "/tmp/bootstrap.sh"
     }
     provisioner "remote-exec" {
