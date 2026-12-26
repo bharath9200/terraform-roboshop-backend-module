@@ -155,6 +155,7 @@ resource "aws_autoscaling_policy" "main" {
 
 # Delete the configured instance
 resource "terraform_data" "instance_delete" {
+  count = var.products == "shipping" ? 0 : 1
   triggers_replace = [ aws_instance.main.id ]
   provisioner "local-exec" {
     command = "aws ec2 terminate-instances --instance-ids ${aws_instance.main.id}"
